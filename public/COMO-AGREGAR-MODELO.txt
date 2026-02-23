@@ -1,0 +1,15 @@
+Dónde guardar el modelo 3D del diente
+=====================================
+
+Guarda el archivo "molar_tooth.glb" en esta misma carpeta:
+
+   d:\SISTEMAS CURSOR - SUNARP\3D_DENTAL\public\
+
+Es decir, la ruta completa del archivo debe ser:
+
+   d:\SISTEMAS CURSOR - SUNARP\3D_DENTAL\public\molar_tooth.glb
+
+En Vite, todo lo que está en la carpeta "public" se sirve en la raíz del sitio,
+así que la web cargará el modelo desde: /molar_tooth.glb
+
+Una vez guardado aquí, recarga la página y el molar 3D se mostrará en el hero.

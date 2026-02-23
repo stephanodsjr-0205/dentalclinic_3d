@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core Palette - Dental Clean Blue/White */
+    --background: 210 60% 98%;
+    --foreground: 215 45% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 45% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 45% 12%;
+
+    /* Sky Blue Primary */
+    --primary: 199 80% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Light Blue Secondary */
+    --secondary: 200 60% 94%;
+    --secondary-foreground: 199 80% 30%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 20% 52%;
+
+    --accent: 190 70% 88%;
+    --accent-foreground: 199 80% 25%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 210 30% 88%;
+    --input: 210 30% 88%;
+    --ring: 199 80% 42%;
+
+    --radius: 0.75rem;
+
+    /* Design Tokens */
+    --gradient-hero: linear-gradient(135deg, hsl(210, 60%, 98%) 0%, hsl(200, 70%, 94%) 50%, hsl(190, 65%, 90%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(199, 80%, 42%) 0%, hsl(190, 75%, 50%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0, 0%, 100%) 0%, hsl(205, 50%, 97%) 100%);
+
+    --shadow-soft: 0 4px 24px -4px hsl(199, 60%, 70%, 0.25);
+    --shadow-card: 0 2px 16px -2px hsl(210, 40%, 70%, 0.18);
+    --shadow-hover: 0 12px 40px -8px hsl(199, 70%, 60%, 0.30);
+    --shadow-hero: 0 20px 60px -10px hsl(199, 70%, 50%, 0.20);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .dental-gradient-bg {
+    background: var(--gradient-hero);
+  }
+
+  .dental-card {
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .dental-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-4px);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    @apply text-foreground font-semibold;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    @apply font-bold tracking-tight;
+  }
+
+  .btn-primary {
+    background: var(--gradient-primary);
+    @apply text-primary-foreground font-semibold px-8 py-4 rounded-full shadow-md transition-all duration-300;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .btn-primary:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary text-primary font-semibold px-8 py-4 rounded-full transition-all duration-300 bg-transparent;
+  }
+
+  .btn-outline:hover {
+    @apply bg-primary text-primary-foreground;
+    transform: translateY(-2px);
+  }
+
+  .service-icon-wrap {
+    background: var(--gradient-primary);
+    @apply rounded-2xl p-4 inline-flex items-center justify-center;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .nav-link {
+    @apply text-foreground/70 hover:text-primary font-medium transition-colors duration-200 text-sm tracking-wide;
+  }
+
+  .section-badge {
+    @apply inline-block text-primary bg-secondary font-semibold text-xs tracking-widest uppercase px-4 py-2 rounded-full mb-4;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.7s ease-out both;
+  }
+
+  .animate-fade-up-delay-1 {
+    animation: fadeUp 0.7s ease-out 0.15s both;
+  }
+
+  .animate-fade-up-delay-2 {
+    animation: fadeUp 0.7s ease-out 0.3s both;
+  }
+
+  .animate-fade-up-delay-3 {
+    animation: fadeUp 0.7s ease-out 0.45s both;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
